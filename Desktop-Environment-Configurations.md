@@ -26,7 +26,7 @@ Re-Arch supports four desktop environments, each with carefully curated package 
 **Configuration:**
 ```bash
 # Installation command
-archinstall --config-url https://raw.githubusercontent.com/buggerman/re-arch/main/config-kde.json --creds-url https://raw.githubusercontent.com/buggerman/re-arch/main/archinstall-credentials.json
+archinstall --config-url https://re-arch.xyz/config-kde.json --creds-url https://re-arch.xyz/creds.json
 ```
 
 ### 2. GNOME
@@ -51,7 +51,7 @@ archinstall --config-url https://raw.githubusercontent.com/buggerman/re-arch/mai
 **Configuration:**
 ```bash
 # Installation command
-archinstall --config-url https://raw.githubusercontent.com/buggerman/re-arch/main/config-gnome.json --creds-url https://raw.githubusercontent.com/buggerman/re-arch/main/archinstall-credentials.json
+archinstall --config-url https://re-arch.xyz/config-gnome.json --creds-url https://re-arch.xyz/creds.json
 ```
 
 ### 3. XFCE
@@ -76,7 +76,7 @@ archinstall --config-url https://raw.githubusercontent.com/buggerman/re-arch/mai
 **Configuration:**
 ```bash
 # Installation command
-archinstall --config-url https://raw.githubusercontent.com/buggerman/re-arch/main/config-xfce.json --creds-url https://raw.githubusercontent.com/buggerman/re-arch/main/archinstall-credentials.json
+archinstall --config-url https://re-arch.xyz/config-xfce.json --creds-url https://re-arch.xyz/creds.json
 ```
 
 ### 4. Hyprland
@@ -101,7 +101,7 @@ archinstall --config-url https://raw.githubusercontent.com/buggerman/re-arch/mai
 **Configuration:**
 ```bash
 # Installation command
-archinstall --config-url https://raw.githubusercontent.com/buggerman/re-arch/main/config-hyprland.json --creds-url https://raw.githubusercontent.com/buggerman/re-arch/main/archinstall-credentials.json
+archinstall --config-url https://re-arch.xyz/config-hyprland.json --creds-url https://re-arch.xyz/creds.json
 ```
 
 ## 🔧 Display Managers

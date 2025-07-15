@@ -395,7 +395,7 @@ sudo pacman -Syu
 **Re-Arch Updates:**
 ```bash
 # Update optimization script
-curl -fsSL https://raw.githubusercontent.com/buggerman/re-arch/main/re-arch-lite.sh | bash
+curl -fsSL https://re-arch.xyz/re-arch-lite.sh | bash
 
 # Update archinstall configs (for new installations)
 # No direct update mechanism for existing systems

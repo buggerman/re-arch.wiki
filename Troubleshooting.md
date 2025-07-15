@@ -44,7 +44,7 @@ Comprehensive solutions for common issues encountered during installation and us
 6. **Try Alternative URLs:**
    ```bash
    # If GitHub is blocked
-   archinstall --config-url https://re-arch.xyz/config-kde.json --creds-url https://re-arch.xyz/archinstall-credentials.json
+   archinstall --config-url https://re-arch.xyz/config-kde.json --creds-url https://re-arch.xyz/creds.json
    ```
 
 ### re-arch-lite.sh Fails
@@ -299,7 +299,7 @@ Comprehensive solutions for common issues encountered during installation and us
    arch-chroot /mnt
    
    # Re-run optimization
-   curl -fsSL https://raw.githubusercontent.com/buggerman/re-arch/main/re-arch-lite.sh | bash
+   curl -fsSL https://re-arch.xyz/re-arch-lite.sh | bash
    ```
 
 2. **Reinstall Desktop Environment:**

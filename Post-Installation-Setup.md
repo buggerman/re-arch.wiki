@@ -121,11 +121,12 @@ flatpak install flathub com.discordapp.Discord
 Set up automatic updates for better security:
 
 ```bash
-# Enable automatic Flatpak updates
-sudo systemctl enable --now flatpak-update.timer
+# Enable automatic Flatpak updates (requires manual setup)
+# Create /etc/systemd/system/flatpak-update.service and .timer first
+# OR use manual updates: flatpak update
 
-# Create systemd timer for pacman updates (optional)
-sudo systemctl enable --now checkupdates.timer
+# Manual update checking (recommended approach)
+# Check for updates regularly: sudo pacman -Syu && flatpak update
 ```
 
 ## 🎨 Desktop Environment Customization

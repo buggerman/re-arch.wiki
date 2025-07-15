@@ -68,7 +68,7 @@ ping -c 3 google.com
 **⚠️ IMPORTANT - Disk Configuration:**
 - **Default configs target `/dev/sda`** (first SATA drive)
 - **If your disk is different** (e.g., `/dev/nvme0n1`, `/dev/vda`, `/dev/sdb`):
-  - Download the config file first: `curl -O https://raw.githubusercontent.com/buggerman/re-arch/main/config-kde.json`
+  - Download the config file first: `curl -O https://re-arch.xyz/config-kde.json`
   - Edit line 15: change `"device": "/dev/sda"` to your actual disk
   - Use `--config config-kde.json` instead of `--config-url` in the command
 - **Check your disk name:** `lsblk` or `fdisk -l`
@@ -77,15 +77,15 @@ ping -c 3 google.com
 
 | Desktop Environment | Command |
 |-------------------|---------|
-| **KDE Plasma** (Recommended) | `archinstall --config-url https://raw.githubusercontent.com/buggerman/re-arch/main/config-kde.json --creds-url https://raw.githubusercontent.com/buggerman/re-arch/main/archinstall-credentials.json` |
-| **GNOME** | `archinstall --config-url https://raw.githubusercontent.com/buggerman/re-arch/main/config-gnome.json --creds-url https://raw.githubusercontent.com/buggerman/re-arch/main/archinstall-credentials.json` |
-| **XFCE** | `archinstall --config-url https://raw.githubusercontent.com/buggerman/re-arch/main/config-xfce.json --creds-url https://raw.githubusercontent.com/buggerman/re-arch/main/archinstall-credentials.json` |
-| **Hyprland** | `archinstall --config-url https://raw.githubusercontent.com/buggerman/re-arch/main/config-hyprland.json --creds-url https://raw.githubusercontent.com/buggerman/re-arch/main/archinstall-credentials.json` |
+| **KDE Plasma** (Recommended) | `archinstall --config-url https://re-arch.xyz/config-kde.json --creds-url https://re-arch.xyz/creds.json` |
+| **GNOME** | `archinstall --config-url https://re-arch.xyz/config-gnome.json --creds-url https://re-arch.xyz/creds.json` |
+| **XFCE** | `archinstall --config-url https://re-arch.xyz/config-xfce.json --creds-url https://re-arch.xyz/creds.json` |
+| **Hyprland** | `archinstall --config-url https://re-arch.xyz/config-hyprland.json --creds-url https://re-arch.xyz/creds.json` |
 
 **Fallback URLs (if GitHub is blocked):**
 ```bash
 # Replace config-kde.json with your chosen DE
-archinstall --config-url https://re-arch.xyz/config-kde.json --creds-url https://re-arch.xyz/archinstall-credentials.json
+archinstall --config-url https://re-arch.xyz/config-kde.json --creds-url https://re-arch.xyz/creds.json
 ```
 
 ### Step 4: Monitor Installation Progress
@@ -115,7 +115,7 @@ After archinstall completes successfully:
 
 2. **Run optimization script:**
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/buggerman/re-arch/main/re-arch-lite.sh | bash
+   curl -fsSL https://re-arch.xyz/re-arch-lite.sh | bash
    ```
 
 3. **Alternative URL if GitHub is blocked:**

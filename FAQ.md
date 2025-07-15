@@ -28,9 +28,9 @@ Common questions and answers about Re-Arch installation and usage.
 
 **A:** Download the config file and edit it:
 ```bash
-curl -O https://raw.githubusercontent.com/buggerman/re-arch/main/config-kde.json
+curl -O https://re-arch.xyz/config-kde.json
 # Edit line 15: change "/dev/sda" to your disk (e.g., "/dev/nvme0n1")
-archinstall --config config-kde.json --creds-url https://raw.githubusercontent.com/buggerman/re-arch/main/archinstall-credentials.json
+archinstall --config config-kde.json --creds-url https://re-arch.xyz/creds.json
 ```
 
 ## 🖥️ Desktop Environment Questions
@@ -294,7 +294,7 @@ sudo firewall-cmd --reload
 
 **A:** **Limited.** The optimization script can be re-run:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/buggerman/re-arch/main/re-arch-lite.sh | bash
+curl -fsSL https://re-arch.xyz/re-arch-lite.sh | bash
 ```
 
 **Note**: This may overwrite customizations.
