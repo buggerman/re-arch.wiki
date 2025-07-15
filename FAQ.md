@@ -1,5 +1,3 @@
-# Frequently Asked Questions
-
 Common questions and answers about Re-Arch installation and usage.
 
 ## 🚀 Installation Questions
