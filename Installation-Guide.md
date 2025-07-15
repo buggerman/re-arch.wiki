@@ -1,5 +1,3 @@
-# Installation Guide
-
 Complete step-by-step installation instructions for all supported desktop environments.
 
 ## 📋 Prerequisites
