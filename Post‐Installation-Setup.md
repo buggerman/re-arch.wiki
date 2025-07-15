@@ -1,5 +1,3 @@
-# Post-Installation Setup
-
 Essential steps and recommendations after successful Re-Arch installation.
 
 ## 🎉 Installation Complete! Now What?
