@@ -1,5 +1,3 @@
-# Re-Arch Wiki
-
 Welcome to the comprehensive documentation for the Re-Arch project - a professional, opinionated Arch Linux installer that creates optimized desktop systems with multiple desktop environments, advanced snapshot management, and performance optimizations.
 
 ## 🚀 Quick Start
