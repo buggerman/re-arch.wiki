@@ -1,5 +1,3 @@
-# Technical Details
-
 Advanced technical information about system architecture, configurations, and optimizations.
 
 ## 🏗️ System Architecture
