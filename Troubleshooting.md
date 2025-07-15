@@ -1,5 +1,3 @@
-# Troubleshooting Guide
-
 Comprehensive solutions for common issues encountered during installation and usage.
 
 ## 🚨 Installation Issues
