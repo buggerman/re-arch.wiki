@@ -1,5 +1,3 @@
-# Desktop Environment Configurations
-
 Detailed information about all supported desktop environments and their configurations.
 
 ## 🎨 Supported Desktop Environments
