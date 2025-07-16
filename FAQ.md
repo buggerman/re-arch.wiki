@@ -45,7 +45,7 @@ archinstall --config config-kde.json --creds-url https://re-arch.xyz/creds.json
 
 ### Q: Can I switch desktop environments after installation?
 
-**A:** **Not recommended.** Each configuration is optimized for its specific DE. Fresh installation is recommended if you want to change.
+**A:** **Not recommended.** Each configuration is optimized for its specific DE. While switching is technically possible, we do not provide support for it and users would need to research the process themselves.
 
 ### Q: Why is there no web browser installed?
 
