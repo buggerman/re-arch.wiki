@@ -5,14 +5,14 @@ Common questions and answers about Re-Arch installation and usage.
 ### Q: What makes Re-Arch different from other Arch installers?
 
 **A:** Re-Arch focuses on three key areas:
-- **Production-ready features**: Automatic snapshots, performance optimization, security hardening
+- **Desktop-optimized features**: Automatic snapshots, performance optimization, security hardening
 - **Multiple desktop environments**: KDE, GNOME, XFCE, and Hyprland with proper configuration
 - **Two-phase architecture**: Uses proven archinstall for packages, custom script for configuration
 
 ### Q: How long does installation take?
 
 **A:** Total installation time is **25-35 minutes**:
-- Step 1 (archinstall): 20-30 minutes
+- Step 1 (archinstall): 22-32 minutes
 - Step 2 (re-arch-lite.sh): 2-3 minutes
 - First boot initialization: 2-3 minutes
 
@@ -29,9 +29,13 @@ Common questions and answers about Re-Arch installation and usage.
 **A:** Download the config file and edit it:
 ```bash
 curl -O https://re-arch.xyz/config-kde.json
-# Edit line 15: change "/dev/sda" to your disk (e.g., "/dev/nvme0n1")
+# Open the file in a text editor and find the disk_config section
+# Look for "device": "/dev/sda" and change it to your disk (e.g., "/dev/nvme0n1")
+# The JSON structure is nested, so be careful with formatting
 archinstall --config config-kde.json --creds-url https://re-arch.xyz/creds.json
 ```
+
+**Note:** The configuration file uses a complex JSON structure. Take care when editing to maintain proper JSON formatting.
 
 ## 🖥️ Desktop Environment Questions
 

@@ -38,6 +38,21 @@ Re-Arch is built around three core principles:
 - **Resilience**: Automatic Btrfs snapshots, bootable recovery, atomic updates, and firewall protection
 - **Clean Architecture**: Separated package management (pacman for system, Flatpak for apps, AUR sparingly)
 
+## 🎯 Scope and Limitations
+
+**Re-Arch is optimized for:**
+- Desktop and laptop installations
+- Single-user systems
+- Development and daily-use workstations
+- Gaming and multimedia systems
+
+**Re-Arch is NOT designed for:**
+- Server environments
+- Multi-user production systems
+- High-availability enterprise deployments
+- Systems requiring custom security compliance
+- Embedded or resource-constrained systems
+
 ## 🤝 Contributing to Documentation
 
 This wiki is maintained alongside the project. To contribute:

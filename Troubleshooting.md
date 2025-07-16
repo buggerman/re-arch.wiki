@@ -1,5 +1,16 @@
 Comprehensive solutions for common issues encountered during installation and usage.
 
+## 🔍 Advanced Troubleshooting Matrix
+
+| Issue Category | Symptoms | Diagnostic Commands | Solutions |
+|---------------|----------|-------------------|-----------|
+| **Boot Failure** | Black screen, no GRUB menu | `lsblk`, `efibootmgr -v`, `fdisk -l` | GRUB reinstall, EFI repair, check boot order |
+| **Display Issues** | No desktop after login | `journalctl -u sddm -u gdm -u lightdm`, `systemctl status display-manager` | Driver issues, service problems, X11 fallback |
+| **Audio Problems** | No sound output | `pactl list sinks`, `systemctl --user status pipewire` | PipeWire restart, device selection, permissions |
+| **Network Failure** | No connectivity | `ip addr`, `systemctl status NetworkManager`, `nmcli dev status` | Driver issues, service restart, WiFi setup |
+| **Package Errors** | Install/update failures | `pacman -Syu`, `pacman -Qdt`, `paccache -r` | Mirror update, orphan cleanup, cache clear |
+| **Snapshot Issues** | Boot/rollback problems | `snapper list`, `grub-mkconfig -o /boot/grub/grub.cfg` | Snapshot repair, GRUB regeneration |
+
 ## 🚨 Installation Issues
 
 ### archinstall Fails

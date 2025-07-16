@@ -236,13 +236,13 @@ bluetooth.service         # Bluetooth support
 ```bash
 # Detection logic (simplified)
 detect_desktop_environment() {
-    if pacman -Qq plasma-desktop; then
+    if pacman -Qq plasma-desktop 2>/dev/null; then
         echo "kde"
-    elif pacman -Qq gnome-shell; then
+    elif pacman -Qq gnome-shell 2>/dev/null; then
         echo "gnome"
-    elif pacman -Qq xfce4; then
+    elif pacman -Qq xfce4 2>/dev/null; then
         echo "xfce"
-    elif pacman -Qq hyprland; then
+    elif pacman -Qq hyprland 2>/dev/null; then
         echo "hyprland"
     else
         echo "unknown"
@@ -250,11 +250,15 @@ detect_desktop_environment() {
 }
 
 get_display_manager() {
+    local de="$1"
     case "$de" in
         "kde")     echo "sddm.service" ;;
         "gnome")   echo "gdm.service" ;;
         "xfce"|"hyprland") echo "lightdm.service" ;;
-        *)         echo "sddm.service" ;;  # fallback
+        *)         
+            echo "Warning: Unknown desktop environment '$de', defaulting to sddm" >&2
+            echo "sddm.service" 
+            ;;
     esac
 }
 ```

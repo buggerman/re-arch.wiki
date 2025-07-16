@@ -42,7 +42,12 @@ Complete step-by-step installation instructions for all supported desktop enviro
 **For Ethernet (automatic):**
 ```bash
 # Test connection
-ping -c 3 google.com
+if ping -c 3 google.com &> /dev/null; then
+    echo "✅ Internet connection confirmed"
+else
+    echo "❌ No internet connection. Please check your network."
+    exit 1
+fi
 ```
 
 **For WiFi:**
@@ -65,11 +70,28 @@ ping -c 3 google.com
 
 ### Step 3: Choose Desktop Environment & Install
 
+**⚠️ IMPORTANT - Pre-Installation Validation:**
+```bash
+# Validate archinstall is available
+if ! command -v archinstall &> /dev/null; then
+    echo "❌ archinstall not found. Please boot from official Arch Linux ISO."
+    exit 1
+fi
+
+# Validate internet connectivity
+if ! ping -c 1 google.com &> /dev/null; then
+    echo "❌ No internet connection. Please connect before proceeding."
+    exit 1
+fi
+
+echo "✅ Pre-installation validation complete"
+```
+
 **⚠️ IMPORTANT - Disk Configuration:**
 - **Default configs target `/dev/sda`** (first SATA drive)
 - **If your disk is different** (e.g., `/dev/nvme0n1`, `/dev/vda`, `/dev/sdb`):
   - Download the config file first: `curl -O https://re-arch.xyz/config-kde.json`
-  - Edit line 15: change `"device": "/dev/sda"` to your actual disk
+  - Edit the `"device"` field in the disk_config section to match your actual disk
   - Use `--config config-kde.json` instead of `--config-url` in the command
 - **Check your disk name:** `lsblk` or `fdisk -l`
 
@@ -82,16 +104,16 @@ ping -c 3 google.com
 | **XFCE** | `archinstall --config-url https://re-arch.xyz/config-xfce.json --creds-url https://re-arch.xyz/creds.json` |
 | **Hyprland** | `archinstall --config-url https://re-arch.xyz/config-hyprland.json --creds-url https://re-arch.xyz/creds.json` |
 
-**Fallback URLs (if GitHub is blocked):**
+**Fallback URLs (if re-arch.xyz is blocked):**
 ```bash
 # Replace config-kde.json with your chosen DE
-archinstall --config-url https://re-arch.xyz/config-kde.json --creds-url https://re-arch.xyz/creds.json
+archinstall --config-url https://raw.githubusercontent.com/buggerman/re-arch/main/config-kde.json --creds-url https://raw.githubusercontent.com/buggerman/re-arch/main/creds.json
 ```
 
 ### Step 4: Monitor Installation Progress
 
 **Expected Timeline:**
-- ⏱️ **Total time**: 20-30 minutes
+- ⏱️ **Total time**: 25-35 minutes
 - 📦 **Package downloads**: 10-15 minutes
 - 💾 **Installation**: 5-10 minutes
 - ⚙️ **Configuration**: 2-5 minutes
@@ -109,9 +131,9 @@ archinstall --config-url https://re-arch.xyz/config-kde.json --creds-url https:/
 After archinstall completes successfully:
 
 1. **Enter chroot environment:**
-   ```bash
-   arch-chroot /mnt
-   ```
+   - When archinstall completes, it will ask "Would you like to chroot into the newly created installation?"
+   - Select **"Yes"** to enter chroot automatically
+   - Alternatively, if needed: `arch-chroot /mnt`
 
 2. **Run optimization script:**
    ```bash
@@ -154,7 +176,7 @@ After archinstall completes successfully:
 
 **⚡ Performance & Security**: ananicy-cpp process optimization, zram memory compression, PipeWire audio, firewalld security, Mesa graphics
 
-**🛠️ Package Management**: pacman (system core), Flatpak (GUI apps), AUR access, Homebrew (development), multilib (32-bit compatibility)
+**🛠️ Package Management**: pacman (system core), Flatpak (GUI apps), AUR repository enabled (helper must be installed separately), Homebrew (development), multilib (32-bit compatibility)
 
 **📚 Utilities**: Manual pages, nano editor, file system support, quality fonts, mirror optimization
 

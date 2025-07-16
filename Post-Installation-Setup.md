@@ -274,9 +274,18 @@ sudo pacman -S mangohud
 # Install proprietary drivers
 sudo pacman -S nvidia nvidia-utils nvidia-settings
 
-# Enable early loading
-sudo sed -i 's/MODULES=()/MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)/' /etc/mkinitcpio.conf
+# Enable early loading (with validation)
+if grep -q "MODULES=()" /etc/mkinitcpio.conf; then
+    sudo sed -i 's/MODULES=()/MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)/' /etc/mkinitcpio.conf
+else
+    echo "Warning: MODULES line already modified. Please manually add: nvidia nvidia_modeset nvidia_uvm nvidia_drm"
+fi
+
+# Regenerate initramfs
 sudo mkinitcpio -p linux-zen
+
+# Verify modules are loaded after reboot
+echo "After reboot, verify with: lsmod | grep nvidia"
 ```
 
 **AMD users:**
@@ -411,6 +420,174 @@ sudo userdel -r user
 - **GitHub Issues**: https://github.com/buggerman/re-arch/issues
 - **Arch Wiki**: https://wiki.archlinux.org/
 - **Community**: r/archlinux, Arch Linux forums
+
+## 🚀 Advanced Performance Optimization
+
+### System Tuning
+
+**I/O Scheduler Optimization for SSDs:**
+```bash
+# Optimize I/O scheduler for SSDs
+echo 'ACTION=="add|change", KERNEL=="sd[a-z]*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"' | sudo tee /etc/udev/rules.d/60-ioschedulers.rules
+```
+
+**Memory Management:**
+```bash
+# Optimize swappiness for desktop use
+echo 'vm.swappiness=10' | sudo tee -a /etc/sysctl.d/99-swappiness.conf
+
+# Optimize dirty page writeback
+echo 'vm.dirty_background_ratio=5' | sudo tee -a /etc/sysctl.d/99-dirty.conf
+echo 'vm.dirty_ratio=10' | sudo tee -a /etc/sysctl.d/99-dirty.conf
+```
+
+### Gaming Optimizations
+
+**GameMode for Better Gaming Performance:**
+```bash
+# Install GameMode
+sudo pacman -S gamemode
+
+# Configure CPU governor for performance (during gaming)
+sudo cpupower frequency-set -g performance
+
+# Reset to powersave when not gaming
+sudo cpupower frequency-set -g powersave
+```
+
+**Audio Latency Optimization:**
+```bash
+# Optimize PipeWire for low-latency audio
+mkdir -p ~/.config/pipewire
+echo 'default.clock.quantum = 256' >> ~/.config/pipewire/pipewire.conf
+echo 'default.clock.min-quantum = 256' >> ~/.config/pipewire/pipewire.conf
+```
+
+### Network Performance
+
+**Network Stack Optimization:**
+```bash
+# Optimize network buffers
+echo 'net.core.rmem_max = 16777216' | sudo tee -a /etc/sysctl.d/99-network.conf
+echo 'net.core.wmem_max = 16777216' | sudo tee -a /etc/sysctl.d/99-network.conf
+echo 'net.ipv4.tcp_rmem = 4096 87380 16777216' | sudo tee -a /etc/sysctl.d/99-network.conf
+echo 'net.ipv4.tcp_wmem = 4096 65536 16777216' | sudo tee -a /etc/sysctl.d/99-network.conf
+```
+
+## 🛡️ Post-Installation Security Hardening
+
+### Immediate Security Steps
+
+**1. Change Default Credentials (Critical):**
+```bash
+# Change user password
+passwd
+
+# Change root password
+sudo passwd root
+```
+
+**2. SSH Hardening (if SSH is enabled):**
+```bash
+# Edit SSH configuration
+sudo nano /etc/ssh/sshd_config
+
+# Add these lines:
+# Port 2222  # Change from default port 22
+# PermitRootLogin no
+# PasswordAuthentication no  # Use keys only
+# MaxAuthTries 3
+```
+
+**3. Firewall Configuration:**
+```bash
+# Review current firewall rules
+sudo firewall-cmd --list-all
+
+# Add custom rules if needed
+sudo firewall-cmd --permanent --add-service=ssh
+sudo firewall-cmd --permanent --add-port=2222/tcp
+sudo firewall-cmd --reload
+```
+
+### Advanced Security Measures
+
+**AppArmor (Additional Sandboxing):**
+```bash
+# Install AppArmor
+sudo pacman -S apparmor
+
+# Enable AppArmor
+sudo systemctl enable --now apparmor
+
+# Load profiles
+sudo aa-enforce /etc/apparmor.d/*
+```
+
+**File System Security:**
+```bash
+# Secure temporary directories
+echo 'tmpfs /tmp tmpfs defaults,noexec,nosuid,nodev 0 0' | sudo tee -a /etc/fstab
+
+# Secure shared memory
+echo 'tmpfs /dev/shm tmpfs defaults,noexec,nosuid,nodev 0 0' | sudo tee -a /etc/fstab
+```
+
+## 🔧 Known Edge Cases and Solutions
+
+### Virtual Machine Specific Issues
+
+**UTM/QEMU:**
+- Enable 3D acceleration for proper graphics performance
+- Use virtio drivers for better I/O performance
+- Allocate sufficient RAM (8GB minimum)
+
+**VirtualBox:**
+- Install guest additions after Re-Arch installation: `sudo pacman -S virtualbox-guest-utils`
+- Enable 3D acceleration in VM settings
+- Use VBoxVGA graphics adapter for better compatibility
+
+**VMware:**
+- Configure VMXNET3 network adapter for best performance
+- Enable hardware acceleration in VM settings
+- Install VMware tools if needed
+
+### Hardware Specific Issues
+
+**Secure Boot:**
+- Disable in BIOS/UEFI for easier installation
+- Or use signed kernels: `sudo pacman -S linux-zen-headers`
+
+**NVIDIA Optimus (Hybrid Graphics):**
+- Install `optimus-manager`: `paru -S optimus-manager`
+- Configure for automatic switching between GPUs
+
+**WiFi Issues:**
+- Some adapters need firmware: `sudo pacman -S linux-firmware`
+- Broadcom adapters may need: `paru -S broadcom-wl`
+
+### System Recovery Scenarios
+
+**Boot from Snapshot:**
+1. Boot to GRUB menu
+2. Select "Arch Linux snapshots"
+3. Choose desired snapshot
+4. Boot from snapshot
+
+**Emergency Recovery:**
+```bash
+# Boot from Arch ISO
+# Mount system
+mount /dev/sdXY /mnt
+mount /dev/sdXZ /mnt/boot
+arch-chroot /mnt
+
+# Regenerate GRUB
+grub-mkconfig -o /boot/grub/grub.cfg
+
+# Fix display manager
+systemctl enable sddm  # or gdm/lightdm
+```
 
 **Useful documentation:**
 - [Package Management](Package-Management)
