@@ -1,11 +1,26 @@
-Welcome to the comprehensive documentation for the Re-Arch project - a professional, opinionated Arch Linux installer that creates optimized desktop systems with multiple desktop environments, advanced snapshot management, and performance optimizations.
+```
+██████╗ ███████╗      █████╗ ██████╗  ██████╗██╗  ██╗
+██╔══██╗██╔════╝     ██╔══██╗██╔══██╗██╔════╝██║  ██║
+██████╔╝█████╗  ████╗███████║██████╔╝██║     ███████║
+██╔══██╗██╔══╝  ╚═══╝██╔══██║██╔══██╗██║     ██╔══██║
+██║  ██║███████╗     ██║  ██║██║  ██║╚██████╗██║  ██║
+╚═╝  ╚═╝╚══════╝     ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
+```
+
+**Professional, one-command Arch Linux desktop installer with snapshots and optimizations.**
+
+Welcome to the comprehensive documentation for RE-ARCH - a production-ready Arch Linux installer that creates optimized desktop systems with multiple desktop environments, advanced snapshot management, and performance/security enhancements.
 
 ## 🚀 Quick Start
 
-New to Re-Arch? Start here:
-1. Read the [Installation Guide](Installation-Guide) for detailed installation steps
-2. Check the [Desktop Environment Configurations](Desktop-Environment-Configurations) to choose your preferred DE
-3. Follow the [Post-Installation Setup](Post-Installation-Setup) for essential first steps
+**Prerequisites:** Boot from Arch Linux ISO and connect to internet first!
+
+New to RE-ARCH? Start here:
+
+1. **Quick Install**: `curl -fsSL https://re-arch.xyz/install | bash`
+2. Read the [Installation Guide](Installation-Guide) for detailed installation steps
+3. Check the [Desktop Environment Configurations](Desktop-Environment-Configurations) to choose your preferred DE  
+4. Follow the [Post-Installation Setup](Post-Installation-Setup) for essential first steps
 
 ## 📚 Documentation Sections
 
@@ -32,26 +47,27 @@ Frequently asked questions and their answers.
 
 ## 🛠️ Project Philosophy
 
-Re-Arch is built around three core principles:
+RE-ARCH is built around four core principles:
 
-- **Performance**: Zen kernel, process optimization, memory compression, and low-latency audio
-- **Resilience**: Automatic Btrfs snapshots, bootable recovery, atomic updates, and firewall protection
-- **Clean Architecture**: Separated package management (pacman for system, Flatpak for apps, AUR sparingly)
+- **Simplicity**: One-command installation with sane defaults and minimal user decisions
+- **Performance**: Linux Zen kernel, process optimization, memory compression, and low-latency audio
+- **Resilience**: Automatic Btrfs snapshots, bootable recovery, atomic updates, and firewall protection  
+- **Security**: Four-tier package management (pacman for system, Flatpak for apps, AUR sparingly, Homebrew for dev tools)
 
 ## 🎯 Scope and Limitations
 
-**Re-Arch is optimized for:**
+**RE-ARCH is optimized for:**
 - Desktop and laptop installations
-- Single-user systems
-- Development and daily-use workstations
-- Gaming and multimedia systems
+- Single-user development workstations  
+- Daily-use systems with gaming and multimedia
+- Power users seeking production-ready Arch Linux
 
-**Re-Arch is NOT designed for:**
-- Server environments
-- Multi-user production systems
-- High-availability enterprise deployments
-- Systems requiring custom security compliance
-- Embedded or resource-constrained systems
+**RE-ARCH is NOT designed for:**
+- Server environments or headless systems
+- Multi-user production deployments
+- High-availability enterprise systems
+- Custom security compliance requirements
+- Embedded or resource-constrained hardware
 
 ## 🤝 Contributing to Documentation
 
@@ -70,4 +86,8 @@ This wiki is maintained alongside the project. To contribute:
 
 ---
 
-*This documentation is maintained by the Re-Arch community. Last updated: January 2025*
+**🌐 Website**: https://re-arch.xyz  
+**📁 Repository**: https://github.com/buggerman/re-arch  
+**📖 Documentation**: https://github.com/buggerman/re-arch/wiki
+
+*This documentation is maintained by the RE-ARCH community. Last updated: August 2025*

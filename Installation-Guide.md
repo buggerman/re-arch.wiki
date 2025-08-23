@@ -1,4 +1,22 @@
+# RE-ARCH Installation Guide
+
 Complete step-by-step installation instructions for all supported desktop environments.
+
+## 🚀 Quick Install (Recommended)
+
+**Prerequisites:** Boot from Arch Linux ISO and connect to internet first!
+
+```bash
+curl -fsSL https://re-arch.xyz/install | bash
+```
+
+**That's it!** Choose your desktop environment and let it install. The automated installer handles all the steps below automatically.
+
+---
+
+## 📋 Manual Installation
+
+For advanced users or if the automated installer fails:
 
 ## 📋 Prerequisites
 
@@ -168,15 +186,20 @@ After archinstall completes successfully:
 
 4. **First boot** should take 2-3 minutes to complete initial setup
 
-## 📦 What Gets Installed
+## 💻 What Gets Installed
 
-**🔧 Core System**: linux-zen kernel, GRUB with Btrfs snapshot support, snapper automation, optimized Btrfs subvolume layout with zstd compression
+**🔧 Core System**: Linux Zen kernel, GRUB with Btrfs snapshot support, snapper automation, optimized Btrfs subvolume layout with zstd compression
 
 **🖥️ Desktop Environment**: Your chosen DE with appropriate display manager, Wayland support, essential applications, and Bluetooth
 
 **⚡ Performance & Security**: ananicy-cpp process optimization, zram memory compression, PipeWire audio, firewalld security, Mesa graphics
 
-**🛠️ Package Management**: pacman (system core), Flatpak (GUI apps), AUR repository enabled (helper must be installed separately), Homebrew (development), multilib (32-bit compatibility)
+**📦 Package Management**: 
+- **pacman** (system core) 
+- **Flatpak** (GUI apps)
+- **AUR** repository enabled (helper must be installed separately)
+- **Homebrew** (development tools)
+- **multilib** (32-bit compatibility)
 
 **📚 Utilities**: Manual pages, nano editor, file system support, quality fonts, mirror optimization
 
