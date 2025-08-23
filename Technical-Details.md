@@ -1,4 +1,15 @@
-Advanced technical information about system architecture, configurations, and optimizations.
+```
+██████╗ ███████╗      █████╗ ██████╗  ██████╗██╗  ██╗
+██╔══██╗██╔════╝     ██╔══██╗██╔══██╗██╔════╝██║  ██║
+██████╔╝█████╗  ████╗███████║██████╔╝██║     ███████║
+██╔══██╗██╔══╝  ╚═══╝██╔══██║██╔══██╗██║     ██╔══██║
+██║  ██║███████╗     ██║  ██║██║  ██║╚██████╗██║  ██║
+╚═╝  ╚═╝╚══════╝     ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
+```
+
+# RE-ARCH Technical Details
+
+Advanced technical information about RE-ARCH system architecture, configurations, and optimizations.
 
 ## 🏗️ System Architecture
 

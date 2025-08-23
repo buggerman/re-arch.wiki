@@ -1,20 +1,24 @@
-Comprehensive guide to Re-Arch's security-first package management philosophy and architecture.
+# RE-ARCH Package Management
+
+Comprehensive guide to RE-ARCH's security-first package management philosophy and four-tier architecture.
 
 ## 🔒 Security-First Philosophy
 
-Re-Arch implements a **security-first package management strategy** that prioritizes system stability, security, and maintainability through clear separation of concerns:
+RE-ARCH implements a **security-first package management strategy** that prioritizes system stability, security, and maintainability through clear separation of concerns:
 
-### 🚨 Key Rule: Never Mix Package Managers
+### 🚨 Golden Rule: Separation of Concerns
 
-**Never install GUI applications (Firefox, LibreOffice, GIMP, etc.) via pacman - always use Flatpak for better security and system stability.**
+**Never install GUI applications (Firefox, LibreOffice, GIMP, etc.) via pacman - always use Flatpak for enhanced security and system stability.**
 
-## 📦 Package Manager Architecture
+## 📦 Four-Tier Package Architecture
 
-### 1. 🔨 pacman - System Core
+RE-ARCH uses a carefully designed four-tier package management system:
 
-**Purpose**: Essential system components and command-line tools
-**Security**: Direct system access, managed by system administrator
-**Update frequency**: Conservative, follows Arch Linux release schedule
+### 1. 🔨 pacman - System Foundation
+
+**Primary Role**: Core system components and essential command-line tools  
+**Security Model**: Direct system access, administrator-controlled  
+**Update Strategy**: Conservative, follows Arch Linux stability model
 
 **What to install with pacman:**
 - ✅ **System libraries**: glibc, systemd, kernel modules
@@ -29,11 +33,11 @@ Re-Arch implements a **security-first package management strategy** that priorit
 - ❌ **Office suites**: LibreOffice, OnlyOffice
 - ❌ **Development IDEs**: VS Code, IntelliJ (use Flatpak instead)
 
-### 2. 📱 Flatpak - GUI Applications
+### 2. 📱 Flatpak - Secure Applications
 
-**Purpose**: Sandboxed, secure GUI applications
-**Security**: Isolated from system, limited permissions
-**Update frequency**: Independent of system updates
+**Primary Role**: Sandboxed, secure GUI applications  
+**Security Model**: Containerized execution with permission controls  
+**Update Strategy**: Independent application lifecycle management
 
 **Why Flatpak for GUI apps:**
 - 🔒 **Sandboxing**: Applications run in isolated containers
@@ -68,11 +72,11 @@ flatpak list
 flatpak uninstall org.mozilla.firefox
 ```
 
-### 3. 📦 AUR - Specialized Packages
+### 3. 📦 AUR - Specialized Tools
 
-**Purpose**: Arch User Repository - community-maintained packages
-**Security**: User-compiled, requires manual review
-**Update frequency**: Varies by package maintainer
+**Primary Role**: Community-maintained specialized packages  
+**Security Model**: User-compiled with manual review required  
+**Update Strategy**: Community-driven with user validation
 
 **When to use AUR:**
 - 🔧 **Specialized tools**: Not available in official repos or Flatpak
@@ -104,11 +108,11 @@ paru -R package-name
 - ⚠️ **Avoid orphaned packages** without active maintainers
 - 🔄 **Update regularly** to get security fixes
 
-### 4. 🍺 Homebrew - Development Tools
+### 4. 🍺 Homebrew - Development Environment
 
-**Purpose**: Development environment isolation
-**Security**: User-space installation, no system modification
-**Update frequency**: Independent of system
+**Primary Role**: Isolated development tool management  
+**Security Model**: User-space installation without system modification  
+**Update Strategy**: Independent development environment lifecycle
 
 **Why Homebrew for development:**
 - 🔒 **User isolation**: Installs in user directory
@@ -140,7 +144,19 @@ brew list
 brew uninstall package-name
 ```
 
-## 🎮 Gaming and 32-bit Support
+## 🛡️ RE-ARCH Security Enhancements
+
+### System-Level Protection
+- **Firewalld**: Active firewall protection enabled by default
+- **Btrfs Snapshots**: Automatic system state protection with rollback capability
+- **Package Verification**: Cryptographic signature validation for all packages
+- **Minimal Attack Surface**: Lean system with only essential components
+
+### Application Sandboxing
+- **Flatpak Isolation**: Applications run in secure containers
+- **Permission Management**: Granular control over application capabilities  
+- **Runtime Separation**: Shared runtimes reduce system bloat
+- **Automatic Updates**: Security patches delivered independently
 
 ### Multilib Repository
 

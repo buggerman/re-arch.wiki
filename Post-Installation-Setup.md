@@ -1,4 +1,15 @@
-Essential steps and recommendations after successful Re-Arch installation.
+```
+██████╗ ███████╗      █████╗ ██████╗  ██████╗██╗  ██╗
+██╔══██╗██╔════╝     ██╔══██╗██╔══██╗██╔════╝██║  ██║
+██████╔╝█████╗  ████╗███████║██████╔╝██║     ███████║
+██╔══██╗██╔══╝  ╚═══╝██╔══██║██╔══██╗██║     ██╔══██║
+██║  ██║███████╗     ██║  ██║██║  ██║╚██████╗██║  ██║
+╚═╝  ╚═╝╚══════╝     ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
+```
+
+# RE-ARCH Post-Installation Setup
+
+Essential steps and recommendations after successful RE-ARCH installation.
 
 ## 🎉 Installation Complete! Now What?
 
@@ -14,7 +25,7 @@ After installation, your first boot will take slightly longer as the system:
 
 ## ✅ Success Checklist - Verify Everything Works
 
-Before proceeding with customization, verify your installation is working correctly:
+Before proceeding with customization, verify your RE-ARCH installation is working correctly:
 
 ### 1. **System Boot**
 - [ ] System boots to login screen without errors

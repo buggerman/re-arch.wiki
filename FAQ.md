@@ -1,10 +1,21 @@
-Common questions and answers about Re-Arch installation and usage.
+```
+██████╗ ███████╗      █████╗ ██████╗  ██████╗██╗  ██╗
+██╔══██╗██╔════╝     ██╔══██╗██╔══██╗██╔════╝██║  ██║
+██████╔╝█████╗  ████╗███████║██████╔╝██║     ███████║
+██╔══██╗██╔══╝  ╚═══╝██╔══██║██╔══██╗██║     ██╔══██║
+██║  ██║███████╗     ██║  ██║██║  ██║╚██████╗██║  ██║
+╚═╝  ╚═╝╚══════╝     ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
+```
+
+# RE-ARCH FAQ
+
+Frequently asked questions and comprehensive answers about RE-ARCH installation and usage.
 
 ## 🚀 Installation Questions
 
-### Q: What makes Re-Arch different from other Arch installers?
+### Q: What makes RE-ARCH different from other Arch installers?
 
-**A:** Re-Arch focuses on three key areas:
+**A:** RE-ARCH focuses on three key areas:
 - **Desktop-optimized features**: Automatic snapshots, performance optimization, security hardening
 - **Multiple desktop environments**: KDE, GNOME, XFCE, and Hyprland with proper configuration
 - **Two-phase architecture**: Uses proven archinstall for packages, custom script for configuration
@@ -16,11 +27,11 @@ Common questions and answers about Re-Arch installation and usage.
 - Step 2 (re-arch-lite.sh): 2-3 minutes
 - First boot initialization: 2-3 minutes
 
-### Q: Can I install Re-Arch on a system with existing data?
+### Q: Can I install RE-ARCH on a system with existing data?
 
-**A:** **No.** Re-Arch is designed for fresh installations and will erase the entire disk. Always back up important data before installation.
+**A:** **No.** RE-ARCH is designed for fresh installations and will erase the entire disk. Always back up important data before installation.
 
-### Q: Does Re-Arch support dual-boot with Windows?
+### Q: Does RE-ARCH support dual-boot with Windows?
 
 **A:** **Advanced users only.** The default configurations assume full disk usage. Dual-boot requires manual partition configuration and is not officially supported.
 
@@ -191,9 +202,9 @@ nmcli device wifi connect "NetworkName" password "password"
 
 ## 🎮 Gaming Questions
 
-### Q: Is Re-Arch good for gaming?
+### Q: Is RE-ARCH good for gaming?
 
-**A:** **Yes.** Re-Arch includes:
+**A:** **Yes.** RE-ARCH includes:
 - linux-zen kernel (optimized for gaming)
 - multilib repository (32-bit support)
 - Performance optimizations (ananicy-cpp)
@@ -222,7 +233,7 @@ sudo pacman -S nvidia nvidia-utils nvidia-settings
 
 ## 🔒 Security Questions
 
-### Q: Is Re-Arch secure?
+### Q: Is RE-ARCH secure?
 
 **A:** **Yes.** Security features include:
 - Firewall enabled by default (firewalld)
@@ -266,7 +277,7 @@ sudo firewall-cmd --reload
 - Standard graphics cards
 - Common WiFi adapters
 
-### Q: Does Re-Arch work on virtual machines?
+### Q: Does RE-ARCH work on virtual machines?
 
 **A:** **Yes.** Recommended VM settings:
 - 8GB RAM minimum
@@ -276,7 +287,7 @@ sudo firewall-cmd --reload
 
 ### Q: What about ARM processors (Apple Silicon, Raspberry Pi)?
 
-**A:** **Not supported.** Re-Arch is designed for x86_64 architecture only.
+**A:** **Not supported.** RE-ARCH is designed for x86_64 architecture only.
 
 ## 🔄 Update Questions
 
@@ -294,7 +305,7 @@ sudo firewall-cmd --reload
 - Boot from snapshot if issues occur
 - Automatic rollback available
 
-### Q: Can I update Re-Arch configurations?
+### Q: Can I update RE-ARCH configurations?
 
 **A:** **Limited.** The optimization script can be re-run:
 ```bash

@@ -1,4 +1,15 @@
-Comprehensive solutions for common issues encountered during installation and usage.
+```
+██████╗ ███████╗      █████╗ ██████╗  ██████╗██╗  ██╗
+██╔══██╗██╔════╝     ██╔══██╗██╔══██╗██╔════╝██║  ██║
+██████╔╝█████╗  ████╗███████║██████╔╝██║     ███████║
+██╔══██╗██╔══╝  ╚═══╝██╔══██║██╔══██╗██║     ██╔══██║
+██║  ██║███████╗     ██║  ██║██║  ██║╚██████╗██║  ██║
+╚═╝  ╚═╝╚══════╝     ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
+```
+
+# RE-ARCH Troubleshooting
+
+Comprehensive solutions for common issues encountered during RE-ARCH installation and usage.
 
 ## 🔍 Advanced Troubleshooting Matrix
 
